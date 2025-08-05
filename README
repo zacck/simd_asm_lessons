@@ -1,3 +1,24 @@
 Here's me learning Assembly so I can work on [libmpix](https://github.com/libmpix)
 
 
+Notes:
+- To assemble the assembly you will need `nasm`
+- You will also need to het the x86inc.asm
+
+assemble with the following command or a variant that works for you
+
+```
+nasm -f elf64 -I. -DARCH_X86_64=1 basic_simd.asm -o add_values.o
+```
+
+Use the following command to compile your c and link it to your assembly 
+
+```
+ gcc -msse2 -o test_program adder.c add_values.o
+```
+
+
+cglobal changes the assembler function name during assembly, one needs to account for this
+hence the extra defines in the c file
+
+
